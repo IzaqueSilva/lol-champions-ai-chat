@@ -25,6 +25,22 @@ O grande diferencial deste repositório é a integração **100% gratuita e loca
 - Tratamento de exceções e fallback de respostas.
 - Suporte a múltiplos provedores de IA, configurado por padrão para usar o **Ollama** localmente.
 
+## 🏗️ Estrutura do Projeto (Clean Architecture)
+
+```text
+santander-dev-week-2024/
+ ├── docs/                   # Interface Gráfica (Frontend HTML/CSS/JS)
+ └── src/
+     └── main/
+         ├── resources/      # Configurações (application.yml, data.sql)
+         └── java/me/dio/sdw24/
+             ├── domain/     # Regras de Negócio (Entidades e Portas/Interfaces)
+             ├── application/# Casos de Uso (Ações principais do sistema)
+             └── adapters/   # Integrações Externas (O que fala com o mundo externo)
+                 ├── in/     # Controladores REST (APIs que recebem as requisições)
+                 └── out/    # Repositórios e Integrações (Banco de Dados, Feign Client Ollama)
+```
+
 ## 🛠️ Como Executar o Projeto
 
 1. **Requisitos:**
