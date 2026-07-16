@@ -25,7 +25,44 @@ O grande diferencial deste repositório é a integração **100% gratuita e loca
 - Tratamento de exceções e fallback de respostas.
 - Suporte a múltiplos provedores de IA, configurado por padrão para usar o **Ollama** localmente.
 
-## 🏗️ Estrutura do Projeto (Clean Architecture)
+## 🏛️ Arquitetura do Projeto
+
+### Diagrama Arquitetural
+A seguir, apresentamos o diagrama arquitetural do projeto, destacando a separação das responsabilidades entre as camadas. Esta estrutura facilita a compreensão de como os componentes colaboram para a realização dos objetivos do software, alinhando-se aos princípios da Clean Architecture.
+
+```mermaid
+graph RL;
+  subgraph layer-infra[Infraestrutura];
+    UI("Frontend (UI)") ---> Controller
+    subgraph layer-adpaters[Adaptadores];
+      Controller("Controllers") <--> UC
+      subgraph layer-app[Aplicação];
+        UC(Casos de Uso) <--> layer-entities
+        subgraph layer-entities["Entidades (Domínio)"];
+          Model("Modelos")
+          IPort("Interfaces das Portas (Gateways)")
+        end
+     end
+     Repo("Repositórios") -..-> |implementam| IPort
+     HTTP("Clientes HTTP") -..-> |implementam| IPort
+    end
+    BD("Bancos de Dados SQL") --- Repo
+    EXT("APIs REST de IA (Ollama)") --- HTTP
+  end
+
+classDef infra fill:#a3c9ff,stroke:#00315c,color:#00315c;
+classDef adapters fill:#67dbb1,stroke:#003828,color:#003828;
+classDef ucs fill:#ffb1c1,stroke:#5f112b,color:#5f112b;
+classDef entities fill:#e2c54b,stroke:#3a3000,color:#3a3000;
+
+class BD,EXT,UI infra;
+class Controller,Repo,HTTP adapters;
+class UC ucs;
+class Model,IPort entities;
+```
+
+### Estrutura de Diretórios
+Refletindo a organização apresentada no diagrama, a estrutura de diretórios visa a uma clara separação das responsabilidades. O único pacote que "conhece" as dependências do Spring Boot e do mundo externo é o `adapters`.
 
 ```text
 santander-dev-week-2024/
